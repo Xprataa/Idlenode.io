@@ -1,0 +1,14 @@
+{
+  "name": "IdleNode",
+  "short_name": "IdleNode",
+  "description": "A mobile preview for the IdleNode distributed AI compute concept.",
+  "start_url": "./mobile.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d0c",
+  "theme_color": "#0a0e0d",
+  "icons": [
+    { "src": "./app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,27 @@
+/* Brand and phone-family aliases used for local device recognition. Hardware readings come from the browser. */
+window.IdleNodePhoneCatalog = [
+  { brand: "Apple", family: "iPhone", terms: ["iphone"] },
+  { brand: "Apple", family: "iPad", terms: ["ipad"] },
+  { brand: "Samsung", family: "Galaxy S", terms: ["galaxy s", "sm-s"] },
+  { brand: "Samsung", family: "Galaxy Z", terms: ["galaxy z", "sm-f"] },
+  { brand: "Samsung", family: "Galaxy A / M", terms: ["galaxy a", "galaxy m", "sm-a", "sm-m"] },
+  { brand: "Google", family: "Pixel", terms: ["pixel"] },
+  { brand: "Xiaomi", family: "Xiaomi", terms: ["xiaomi"] },
+  { brand: "Redmi", family: "Redmi", terms: ["redmi"] },
+  { brand: "POCO", family: "POCO", terms: ["poco"] },
+  { brand: "OnePlus", family: "OnePlus", terms: ["oneplus"] },
+  { brand: "OnePlus", family: "Nord", terms: ["nord"] },
+  { brand: "OPPO", family: "Find", terms: ["oppo find"] },
+  { brand: "OPPO", family: "Reno / A", terms: ["oppo reno", "oppo a"] },
+  { brand: "vivo", family: "X / V / Y", terms: ["vivo x", "vivo v", "vivo y", "vivo"] },
+  { brand: "Huawei", family: "Pura / Mate / nova", terms: ["huawei", "pura", "nova"] },
+  { brand: "Motorola", family: "Motorola Edge", terms: ["motorola edge", "moto edge"] },
+  { brand: "Motorola", family: "Moto G / Razr", terms: ["moto g", "moto razr", "motorola"] },
+  { brand: "Sony", family: "Xperia", terms: ["xperia"] },
+  { brand: "Nothing", family: "Phone", terms: ["nothing phone"] },
+  { brand: "ASUS", family: "ROG / Zenfone", terms: ["asus rog", "rog phone", "zenfone"] },
+  { brand: "realme", family: "Number / GT / C", terms: ["realme"] },
+  { brand: "Nokia", family: "Nokia smartphone", terms: ["nokia"] },
+  { brand: "Honor", family: "Magic / Number / X", terms: ["honor"] },
+  { brand: "Other Android", family: "Android phone", terms: ["android"] }
+];
