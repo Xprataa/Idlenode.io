@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e0d">
+  <meta name="description" content="IdleNode turns opted-in, unused device capacity into distributed AI compute.">
+  <title>IdleNode — your power, in motion</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="splash" aria-hidden="true">
+    <div class="splash-mark"><span class="brand-bolt">↯</span></div>
+    <div class="splash-wordmark">idle<span>node</span></div>
+    <div class="splash-caption">DISTRIBUTED AI COMPUTE</div>
+    <div class="splash-line"><i></i></div>
+  </div>
+
+  <main class="auth-shell" id="authShell">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#" aria-label="IdleNode start">
+        <span class="brand-mark"><span>↯</span></span>
+        <span class="brand-name">idle<span>node</span></span>
+      </a>
+      <div class="auth-step-label"><span class="auth-step-number" id="authStepNumber">01</span><span id="authStepCaption">CHOOSE YOUR ROLE</span><span class="auth-step-line"></span></div>
+
+      <section id="roleStep" class="auth-pane">
+        <p class="eyebrow"><span class="eyebrow-line"></span>WELCOME TO IDLENODE</p>
+        <h1 class="auth-title">How will you<br><em>join the network?</em></h1>
+        <p class="auth-copy">Choose the workspace that fits what you want to do.</p>
+        <div class="auth-role-grid" role="group" aria-label="Choose User or Developer">
+          <button type="button" class="auth-role-card" data-auth-role="user" aria-pressed="false"><span class="auth-role-icon">⌂</span><span class="auth-role-text"><strong>User</strong><small>Share spare device power and follow your rewards.</small></span><span class="auth-role-check">✓</span></button>
+          <button type="button" class="auth-role-card" data-auth-role="developer" aria-pressed="false"><span class="auth-role-icon developer-icon">⌘</span><span class="auth-role-text"><strong>Developer</strong><small>Create an account, share your AI details, and discuss private contracts.</small></span><span class="auth-role-check">✓</span></button>
+        </div>
+        <section class="auth-developer-portal" id="developerPortalCta" hidden aria-label="Developer portal">
+          <div><p class="eyebrow">DEVELOPER PORTAL</p><strong>Bring your AI project to IdleNode.</strong><p>Create your developer profile before opening the app, then contact the team to discuss your AI and private contract.</p></div>
+          <button type="button" class="button button-quiet" id="startDeveloperSignup">Create developer account <span>↗</span></button>
+          <a href="../index.html#support" target="_blank" rel="noopener noreferrer">Talk to the team <span>↗</span></a>
+        </section>
+        <button type="button" class="button button-primary auth-continue" id="continueToAuth" disabled>Continue <span>→</span></button>
+        <p class="auth-footnote">You can switch workspace modes after signing in.</p>
+      </section>
+
+      <section id="authStep" class="auth-pane" hidden>
+        <button type="button" id="authBack" class="auth-back">← Change role</button>
+        <div class="auth-role-pill"><span id="authRoleIcon">⌂</span><span id="authRoleName">User</span><span>WORKSPACE</span></div>
+        <h1 class="auth-title auth-title-small" id="authHeading">Sign in</h1>
+        <p class="auth-copy" id="authCopy">Welcome back. Sign in to open your IdleNode workspace.</p>
+        <div class="auth-tabs" role="group" aria-label="Account action">
+          <button type="button" class="auth-tab active" data-auth-mode="login" aria-pressed="true">Sign in</button>
+          <button type="button" class="auth-tab" data-auth-mode="signup" aria-pressed="false">Create account</button>
+        </div>
+        <div class="auth-demo-note"><span>i</span><p><strong>Local demo access.</strong> This preview doesn’t create a secure account or verify passwords. “Remember this device” keeps only your role, email, and profile here; passwords are never saved.</p></div>
+        <p class="auth-error" id="authError" role="alert" hidden></p>
+        <form id="authForm" class="auth-form">
+          <fieldset id="loginFields">
+            <label>Email address<input name="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required></label>
+            <label>Password<input name="loginPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Enter a demo password" required></label>
+          </fieldset>
+          <fieldset id="userSignupFields" hidden disabled>
+            <label>Your name<input name="userName" type="text" autocomplete="name" placeholder="How should we address you?" required maxlength="72"></label>
+            <label>Email address<input name="userEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Create a demo password<input name="userPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+            <label class="photo-file-label">Profile picture <span>Optional · saved on this device</span><input name="userProfilePhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          </fieldset>
+          <fieldset id="developerSignupFields" hidden disabled>
+            <label>Company or creator name<input name="companyName" type="text" autocomplete="organization" placeholder="Company, team, or your name" required maxlength="100"></label>
+            <label>Tell us about your AI or company<textarea name="aiInformation" rows="3" placeholder="What does your AI do, and what compute does it need?" required maxlength="500"></textarea></label>
+            <div class="auth-contact-grid"><label>Contact phone<input name="contactPhone" type="tel" autocomplete="tel" placeholder="+1 555 010 1234" required></label><label>Contact / sign-in email<input name="contactEmail" type="email" autocomplete="email" placeholder="team@example.com" required></label></div>
+            <label>Create a demo password<input name="developerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+            <label class="photo-file-label">AI project icon <span>This appears as your Developer profile picture · optional</span><input name="developerProfilePhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          </fieldset>
+          <label class="remember-device"><input id="rememberDevice" type="checkbox" checked><span><strong>Remember this device</strong><small>Keep this demo profile signed in here; password is never saved.</small></span></label>
+          <button type="submit" class="button button-primary auth-submit" id="authSubmit">Sign in <span>→</span></button>
+        </form>
+        <div class="auth-success" id="authSuccess" hidden><span class="auth-success-icon">✓</span><strong>Developer demo profile ready</strong><p id="authSuccessCopy">Your developer profile, AI description, phone, and email are saved only in this browser. They aren’t sent to the team by this demo.</p><a class="developer-contact-link" href="../index.html#support" target="_blank" rel="noopener noreferrer">Contact the team about your AI or private contract ↗</a><button type="button" class="button button-primary auth-submit" id="enterWorkspace">Continue to Developer workspace <span>→</span></button></div>
+      </section>
+    </div>
+    <div class="auth-footer"><span>⌁</span> One device · one network · your choice <i>DEMO PREVIEW</i></div>
+  </main>
+
+  <div class="app-frame">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="IdleNode overview">
+        <span class="brand-mark"><span>↯</span></span>
+        <span class="brand-name">idle<span>node</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE <span class="tiny-dot"></span></div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-nav="overview" data-title="Overview"><span class="nav-icon">◫</span><span>Overview</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-nav="projects" data-title="AI projects"><span class="nav-icon">✳</span><span>AI projects</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-nav="updates" data-title="AI updates"><span class="nav-icon">↻</span><span>AI updates</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-nav="earnings" data-title="Balance & earnings"><span class="nav-icon">◉</span><span>Balance & earnings</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-user-content data-nav="device" data-title="Device controls"><span class="nav-icon">⌁</span><span>Device controls</span><span class="nav-arrow">↗</span></button>
+        <a class="nav-item" data-user-content href="../marketplace.html" target="_blank" rel="noopener noreferrer" aria-label="Open the IdleNode points marketplace"><span class="nav-icon">✦</span><span>Marketplace</span><span class="nav-arrow">↗</span></a>
+      </nav>
+      <div class="workspace-label support-label">YOUR GUIDE</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-nav="help" data-title="Help & answers"><span class="nav-icon">?</span><span>Help & answers</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-nav="profile" data-title="Profile"><span class="nav-icon">◉</span><span>Profile</span><span class="nav-arrow">↗</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon">◌</span><div><strong>Your device. Your rules.</strong><small>Contribution follows your limits.</small></div></div>
+        <button class="profile-button" data-nav="profile"><span class="profile-avatar" id="navAvatarInitials">IN</span><img class="profile-avatar-photo" id="navAvatarImage" alt="" hidden><span class="profile-copy"><strong id="navProfileName">IdleNode preview</strong><small id="navProfileEmail">Local demo workspace</small></span><span class="profile-menu">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>IdleNode</span><span class="crumb-slash">/</span><strong id="pageTitle">Overview</strong></div>
+        <div class="top-actions">
+          <div class="role-switch" role="group" aria-label="Choose workspace mode">
+            <button class="role-choice selected" data-role="user" aria-pressed="true"><span class="role-ico">⌂</span> User</button>
+            <button class="role-choice" data-role="developer" aria-pressed="false"><span class="role-ico">⌘</span> Developer</button>
+          </div>
+          <div class="notification-wrap" data-user-content>
+            <button class="icon-button notification-button" id="notificationButton" type="button" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notificationPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-badge" id="notificationBadge" hidden>0</span></button>
+            <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications"><div class="notification-panel-head"><div><p class="eyebrow">YOUR UPDATES</p><strong>Notifications</strong></div><button class="text-link" id="markAllNotificationsRead" type="button">Mark all read</button></div><div class="notification-list" id="notificationList" aria-live="polite"></div></section>
+          </div>
+          <span class="demo-chip"><span class="demo-dot"></span> DEMO</span>
+          <button class="icon-button help-open" title="Open the quick guide" aria-label="Open the quick guide">?</button>
+          <button class="icon-button sign-out-button" id="signOutButton" title="Sign out" aria-label="Sign out">↪</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" data-page="overview">
+          <div class="page-intro intro-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span><span data-user-content>YOUR NETWORK, AT A GLANCE</span><span data-developer-content hidden>DEVELOPER CONSOLE</span></p>
+              <h1><span data-user-content>Your idle power,<br><em>working for AI.</em></span><span data-developer-content hidden>Build something<br><em>with the network.</em></span></h1>
+              <p class="intro-copy"><span data-user-content>See what your device contributes, which projects need compute, and what your share could look like.</span><span data-developer-content hidden>Manage your AI projects and follow their activity in one private workspace.</span></p>
+            </div>
+            <div class="intro-actions"><button class="button button-quiet" data-nav="projects"><span data-user-content>Explore AI projects</span><span data-developer-content hidden>Your AI projects</span> <span>↗</span></button><button class="button button-primary" data-user-content data-nav="device">Manage device <span>↗</span></button><button class="button button-primary" data-developer-content hidden data-nav="projects" data-open-studio>Start a project <span>↗</span></button></div>
+          </div>
+
+          <div class="status-strip" data-user-content>
+            <div class="status-leading"><span class="status-orb"><i></i></span><div><strong id="networkStatus">Device checks are a preview</strong><small id="networkSubstatus">Charger, Wi-Fi, and idle are not detected here</small></div></div>
+            <div class="status-tags"><span class="status-tag"><i class="tag-green"></i> Wi-Fi <b>Demo</b></span><span class="status-tag"><i class="tag-yellow"></i> Charging <b>Demo</b></span><span class="status-tag"><i class="tag-grey"></i> Idle <b>Demo</b></span></div>
+            <button class="status-arrow" data-nav="device" aria-label="Open device controls">↗</button>
+          </div>
+
+          <div class="metric-grid" data-user-content>
+            <article class="metric-card metric-power" data-guide="power">
+              <div class="metric-top"><span>POWER DRAW NOW <button class="info-dot" data-tip="An illustrative amount of work contributed during this demo session." aria-label="About power draw">i</button></span><span class="metric-icon">⌁</span></div>
+              <div class="metric-value">3.8 <small>W</small></div>
+              <div class="metric-foot"><span class="trend-up">↗ 8.4%</span><span>sample load · 16.8 Wh today</span><div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </article>
+            <article class="metric-card metric-jobs" data-guide="training">
+              <div class="metric-top"><span>ACTIVE AI WORKLOAD <button class="info-dot" data-tip="A sample network workload. No AI training runs in this prototype." aria-label="About active AI workload">i</button></span><span class="metric-icon">✳</span></div>
+              <div class="metric-value">78<small>%</small></div>
+              <div class="meter"><span style="width:78%"></span></div>
+              <div class="metric-foot"><span>Language fine-tuning</span><span class="tag-pulse">● LIVE DEMO</span></div>
+            </article>
+            <article class="metric-card metric-income" data-guide="income">
+              <div class="metric-top"><span><span id="earnedTodayLabel">POINTS EARNED TODAY</span> <button class="info-dot" data-tip="Sample reward for the AI selected in your reward preview. Project cash shows an hourly rate; bonuses stay private." aria-label="About estimated earnings">i</button></span><span class="metric-icon" id="earnedTodayIcon">✦</span></div>
+              <div class="metric-value" id="earnedTodayValue">420 <small>pts</small></div>
+              <div class="metric-foot"><span class="trend-up" id="earnedTodayDelta">+120 pts</span><span id="earnedTodayCaption">sample points · English language assistant</span></div>
+            </article>
+          </div>
+
+          <div class="metric-grid dev-metrics" data-developer-content hidden>
+            <article class="metric-card metric-power"><div class="metric-top"><span>YOUR AI PROJECTS</span><span class="metric-icon">⌁</span></div><div class="metric-value" id="developerProjectMetric">0</div><div class="metric-foot"><span>Created by this profile</span><span class="tag-pulse">● LOCAL</span></div></article>
+            <article class="metric-card metric-jobs"><div class="metric-top"><span>PEOPLE TRAINING YOUR AI</span><span class="metric-icon">✳</span></div><div class="metric-value" id="developerTrainingCount">0 <small>people</small></div><div class="metric-foot"><span>Active across your projects</span><span class="tag-pulse">SAMPLE DATA</span></div></article>
+            <article class="metric-card metric-income"><div class="metric-top"><span>CONTRACT TERMS</span><span class="metric-icon">⌑</span></div><div class="metric-value contract-private-metric">PRIVATE</div><div class="metric-foot"><span>Handled between parties</span><span>NO PUBLIC RATES</span></div></article>
+          </div>
+
+          <div class="dashboard-grid" data-user-content>
+            <article class="panel chart-panel" data-guide="chart">
+              <div class="panel-heading"><div><p class="eyebrow">DEVICE CONTRIBUTION</p><h2>Power in motion</h2></div><button class="period-select" aria-label="Showing this week">This week <span>⌄</span></button></div>
+              <div class="chart-summary"><strong>3.8 <small>W</small></strong><span>contributed this week <i>↗ 12.6%</i></span></div>
+              <div class="chart-area">
+                <div class="chart-y"><span>20 Wh</span><span>15 Wh</span><span>10 Wh</span><span>5 Wh</span></div>
+                <svg class="power-chart" viewBox="0 0 640 190" preserveAspectRatio="none" role="img" aria-label="Illustrative weekly power contribution chart">
+                  <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b9e86f" stop-opacity=".22"/><stop offset="100%" stop-color="#b9e86f" stop-opacity="0"/></linearGradient></defs>
+                  <path class="chart-gridline" d="M0 24H640M0 66H640M0 108H640M0 150H640"/>
+                  <path class="chart-fill" d="M0 142 C38 139 48 104 84 116 S133 136 166 106 S211 82 246 102 S291 114 326 74 S375 95 406 69 S452 92 485 53 S530 61 562 39 S610 55 640 20 L640 170 L0 170 Z"/>
+                  <path class="chart-stroke" d="M0 142 C38 139 48 104 84 116 S133 136 166 106 S211 82 246 102 S291 114 326 74 S375 95 406 69 S452 92 485 53 S530 61 562 39 S610 55 640 20"/>
+                  <circle class="chart-point" cx="640" cy="20" r="5"/>
+                </svg>
+              </div>
+              <div class="chart-x"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+              <div class="chart-note"><span class="chart-legend-dot"></span><span>Sample contribution · your device limits always come first</span><button class="text-link" data-nav="device">Adjust limits ↗</button></div>
+            </article>
+
+            <article class="panel demand-panel" data-guide="popular">
+              <div class="panel-heading"><div><p class="eyebrow">NETWORK PULSE</p><h2>What people train</h2></div><span class="live-label"><i></i> SAMPLE</span></div>
+              <p class="panel-copy">Most requested project types in this demo.</p>
+              <div class="demand-list">
+                <div class="demand-item"><span class="rank">01</span><span class="model-symbol model-lime">Aa</span><span class="demand-name"><strong>Language models</strong><small>Fine-tuning & evaluation</small></span><span class="demand-share">38%</span></div>
+                <div class="demand-item"><span class="rank">02</span><span class="model-symbol model-blue">◈</span><span class="demand-name"><strong>Image understanding</strong><small>Classification & labeling</small></span><span class="demand-share">27%</span></div>
+                <div class="demand-item"><span class="rank">03</span><span class="model-symbol model-orange">≈</span><span class="demand-name"><strong>Speech & audio</strong><small>Transcription projects</small></span><span class="demand-share">21%</span></div>
+              </div>
+              <button class="panel-footer-link" data-nav="projects">Browse the AI directory <span>↗</span></button>
+            </article>
+          </div>
+
+          <div class="bottom-grid" data-user-content>
+            <article class="panel current-job">
+              <div class="job-icon">✳</div><div class="job-main"><span class="job-kicker">YOUR SAMPLE SESSION</span><h3 id="currentSampleProject">English language assistant</h3><p id="currentSampleDescription">Understand phrasing, local expressions, and questions over selected English material.</p></div><div class="job-progress"><span>SESSION</span><strong>02:18:42</strong><div class="meter"><span style="width:64%"></span></div><small>64% of sample session</small></div><button class="round-arrow" data-nav="projects" aria-label="View project">↗</button>
+            </article>
+            <article class="bonus-card"><div class="bonus-mark">✦</div><div><p class="eyebrow">PRIVATE AGREEMENTS</p><h3>Cash payback by the hour</h3><p>Project cards show the hourly cash rate. Any bonuses and other contract details stay private; your balance shows your own earnings.</p><button class="text-link" data-nav="earnings">View your balance ↗</button></div></article>
+          </div>
+          <p class="prototype-note">Prototype figures are examples only. This app preview does not run AI jobs, upload device readings, or issue payments.</p>
+        </section>
+
+        <section class="page" data-page="projects">
+          <div class="page-intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span><span data-user-content>PROJECT DIRECTORY</span><span data-developer-content hidden>YOUR WORKSPACE</span></p><div class="page-title-row"><div><h1><span data-user-content>Ideas worth <em>powering.</em></span><span data-developer-content hidden>Your AI <em>projects.</em></span></h1><p class="intro-copy"><span data-user-content>Explore AI work described on the IdleNode site and visit independent AI platforms.</span><span data-developer-content hidden>Only projects created by this Developer profile are listed here.</span></p></div><button class="button button-primary" data-show-role="developer" data-nav="projects" id="newProjectTop">＋ Create a project</button></div></div>
+          <div class="directory-note" data-user-content><span class="note-icon">i</span><p>The IdleNode reference site presents project ideas, not a confirmed list of live integrations. Reward labels and hourly cash rates on these cards are sample values for this prototype.</p></div>
+          <div class="filter-row" data-user-content role="group" aria-label="Filter AI projects"><button class="filter-chip active" data-filter="all">All ideas <span id="projectCount">05</span></button><button class="filter-chip" data-filter="language">Language</button><button class="filter-chip" data-filter="vision">Vision</button><button class="filter-chip" data-filter="audio">Audio</button></div>
+          <div class="project-grid" id="projectGrid" data-user-content>
+            <article class="project-card" data-category="language"><div class="project-card-top"><span class="project-kind">LANGUAGE · NLP</span><span class="project-state">COMMUNITY IDEA</span></div><div class="project-emblem emblem-lime">Aa</div><h3>English language assistant</h3><p>Understand English phrasing, local expressions, and questions over selected material.</p><div class="project-meta"><span>Creator</span><strong>Community example</strong></div><div class="project-meta"><span>Compute</span><strong>Phone or PC</strong></div><button class="card-action" data-project-info="English language assistant">View project details <span>↗</span></button></article>
+            <article class="project-card" data-category="vision"><div class="project-card-top"><span class="project-kind">VISION · IMAGES</span><span class="project-state">COMMUNITY IDEA</span></div><div class="project-emblem emblem-blue">◈</div><h3>Object recognition</h3><p>Sort images of objects, plants, or materials using a dataset chosen by its creator.</p><div class="project-meta"><span>Creator</span><strong>Community example</strong></div><div class="project-meta"><span>Compute</span><strong>PC</strong></div><button class="card-action" data-project-info="Object recognition">View project details <span>↗</span></button></article>
+            <article class="project-card" data-category="audio"><div class="project-card-top"><span class="project-kind">AUDIO · SPEECH</span><span class="project-state">COMMUNITY IDEA</span></div><div class="project-emblem emblem-orange">≈</div><h3>English speech recognition</h3><p>Turn English speech into text and adapt recognition to a chosen vocabulary.</p><div class="project-meta"><span>Creator</span><strong>Community example</strong></div><div class="project-meta"><span>Compute</span><strong>Phone or PC</strong></div><button class="card-action" data-project-info="English speech recognition">View project details <span>↗</span></button></article>
+            <article class="project-card" data-category="language"><div class="project-card-top"><span class="project-kind">LANGUAGE · LEARNING</span><span class="project-state">COMMUNITY IDEA</span></div><div class="project-emblem emblem-purple">✳</div><h3>Specialist AI tutor</h3><p>Answer study questions using a course pack or a focused subject area.</p><div class="project-meta"><span>Creator</span><strong>Community example</strong></div><div class="project-meta"><span>Compute</span><strong>PC</strong></div><button class="card-action" data-project-info="Specialist AI tutor">View project details <span>↗</span></button></article>
+            <article class="project-card" data-category="vision"><div class="project-card-top"><span class="project-kind">VISION · ACCESSIBILITY</span><span class="project-state">COMMUNITY IDEA</span></div><div class="project-emblem emblem-mint">◎</div><h3>Image descriptions</h3><p>Create short scene descriptions to support accessible digital experiences.</p><div class="project-meta"><span>Creator</span><strong>Community example</strong></div><div class="project-meta"><span>Compute</span><strong>Phone or PC</strong></div><button class="card-action" data-project-info="Image descriptions">View project details <span>↗</span></button></article>
+          </div>
+          <article class="panel developer-project-panel" data-developer-content hidden><div class="panel-heading"><div><p class="eyebrow">DEVELOPER PROJECT PANEL</p><h2>Your AI projects</h2></div><span class="live-label" id="ownedProjectCount">0 PROJECTS</span></div><p class="panel-copy">This list is private to your local Developer profile. Use the control on a project card to shut down or restart its preview state. No model runs in this prototype.</p><div class="developer-project-list" id="developerProjectList"></div></article>
+          <article class="panel creator-studio" data-developer-content hidden id="creatorStudio"><div class="panel-heading"><div><p class="eyebrow">DEVELOPER MODE</p><h2>Add an AI project</h2></div><span class="live-label">LOCAL WORKSPACE</span></div><p class="panel-copy">Choose points or set a cash rate per hour. Users will see only the hourly amount; bonuses and other contract terms stay private.</p><form id="projectForm" class="project-form"><label>Project name<input name="name" type="text" placeholder="e.g. Community language tutor" required maxlength="72"></label><label>Project type<select name="category"><option>Language model</option><option>Image understanding</option><option>Speech & audio</option><option>Data processing</option><option>Custom AI</option></select></label><label>Reward type<select name="rewardType"><option value="points">Points · startup-friendly</option><option value="cash">Cash payback per hour</option></select></label><label class="cash-rate-field" id="cashRateField" hidden>Cash payback per hour<div class="cash-rate-input"><select name="cashCurrency" aria-label="Cash reward currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="RON">RON lei</option></select><input name="cashRatePerHour" type="number" min="0.01" max="1000" step="0.01" placeholder="0.25" inputmode="decimal" aria-label="Amount per hour"></div><small>Displayed to users as amount/hr. Bonuses stay private.</small></label><label class="form-wide">What should the AI learn or do?<textarea name="purpose" rows="3" placeholder="Describe the task, selected data, and the devices you need." required maxlength="280"></textarea></label><div class="form-actions"><button class="button button-primary" type="submit">Add to my projects <span>↗</span></button><a class="text-link" href="../index.html#support" target="_blank" rel="noopener noreferrer">Discuss a private contract ↗</a></div></form></article>
+          <div class="platform-section" data-user-content><div class="platform-heading"><div><p class="eyebrow">EXPLORE ELSEWHERE</p><h2>AI platforms to visit</h2></div><span>Independent services · not IdleNode integrations</span></div><div class="platform-grid">
+            <a class="platform-card" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="platform-monogram openai-mark">◉</span><span><strong>ChatGPT</strong><small>General AI assistant · OpenAI</small></span><span class="external-arrow">↗</span></a>
+            <a class="platform-card" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><span class="platform-monogram gemini-mark">✦</span><span><strong>Gemini</strong><small>Google AI assistant · Google</small></span><span class="external-arrow">↗</span></a>
+            <a class="platform-card" href="https://dev.meta.ai/llama" target="_blank" rel="noopener noreferrer"><span class="platform-monogram llama-mark">∞</span><span><strong>Llama</strong><small>AI model family · Meta</small></span><span class="external-arrow">↗</span></a>
+          </div></div>
+          <p class="prototype-note">Project creators and integrations are not verified in this demo. Platform links open the providers’ websites.</p>
+        </section>
+
+        <section class="page" data-page="updates">
+          <div class="page-intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span>MODEL CHANGELOG</p><h1>AI updates, <em>as they happen.</em></h1><p class="intro-copy">Read release notes, training changes, maintenance notices, and availability updates from project developers.</p></div>
+          <div class="directory-note update-privacy-note"><span class="note-icon">i</span><p>Update posts never include contract rates or bonuses. This preview keeps posts in this browser; it doesn’t publish them to the live IdleNode network.</p></div>
+          <article class="panel update-composer" data-developer-content hidden>
+            <div class="panel-heading"><div><p class="eyebrow">DEVELOPER MODE</p><h2>Post an AI update</h2></div><span class="live-label">LOCAL PREVIEW</span></div>
+            <p class="panel-copy">Share what changed so users can follow your AI’s progress. Keep all contract and bonus details private.</p>
+            <form id="updateForm" class="update-form">
+              <label>AI or project name<input name="project" type="text" placeholder="Name of your AI project" required maxlength="80"></label>
+              <label>Update type<select name="type"><option>Model update</option><option>Training change</option><option>Maintenance</option><option>Availability</option></select></label>
+              <label class="form-wide">Headline<input name="headline" type="text" placeholder="What changed?" required maxlength="100"></label>
+              <label class="form-wide">Details<textarea name="details" rows="3" placeholder="Describe the update for users." required maxlength="500"></textarea></label>
+              <div class="form-actions"><button class="button button-primary" type="submit">Post update <span>↗</span></button><span class="update-form-status" id="updateFormStatus" role="status" aria-live="polite"></span></div>
+            </form>
+          </article>
+          <div class="update-feed-heading"><div><p class="eyebrow">LATEST FROM AI DEVELOPERS</p><h2>Project updates</h2></div><span class="update-count" id="updateCount">—</span></div>
+          <div class="update-feed" id="updateFeed" aria-live="polite"></div>
+        </section>
+
+        <section class="page" data-page="earnings">
+          <div class="page-intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span><span data-user-content>YOUR REWARDS</span><span data-developer-content hidden>PRIVATE CONTRACTS</span></p><h1><span data-user-content>Your balance,<br><em>clearly shown.</em></span><span data-developer-content hidden>Discuss terms<br><em>privately.</em></span></h1><p class="intro-copy"><span data-user-content>Keep your cash and points balances separate. Points are a reward option for AI projects that choose them.</span><span data-developer-content hidden>Hourly cash payback appears on project cards; bonuses and other contract terms stay private.</span></p></div>
+          <div class="balance-layout" data-user-content>
+            <article class="balance-card"><div class="balance-card-top"><span>TOTAL AVAILABLE CASH <button class="info-dot" data-tip="Example cash balance. A real account and payout service are not connected." aria-label="About cash balance">i</button></span><span class="balance-icon">€</span></div><strong>€24.60</strong><div class="balance-breakdown"><span><i class="break-dot green"></i>Available <b>€18.20</b></span><span><i class="break-dot grey"></i>Pending review <b>€6.40</b></span></div><button class="button button-primary" id="payoutButton">Payout settings <span>↗</span></button><small class="balance-disclaimer">Payouts are not available in this prototype.</small></article>
+          <article class="balance-card points-balance-card"><div class="balance-card-top"><span>POINTS BALANCE</span><span class="balance-icon points-balance-icon">✦</span></div><strong id="pointsBalanceAmount">2,450 <small>pts</small></strong><p class="points-balance-copy">Points from projects that choose point-based rewards.</p><a class="button button-quiet" href="../marketplace.html" target="_blank" rel="noopener noreferrer">Visit the website marketplace <span>↗</span></a><small class="balance-disclaimer">Points are sample units and have no cash value here.</small></article>
+            <article class="panel income-panel"><div class="panel-heading"><div><p class="eyebrow">CURRENT SESSION</p><h2>Reward as you contribute</h2></div><span class="live-label"><i></i> DEMO</span></div><div class="session-income"><strong id="sessionRewardAmount">+18 pts</strong><span id="sessionRewardCaption">points from your sample session</span><span class="session-trend" id="sessionRewardNote">Points are separate from cash.</span></div><div class="private-contract-summary"><span class="contract-lock">⌑</span><div><strong id="sessionRewardSummaryTitle">Points reward</strong><p id="sessionRewardSummaryCopy">The selected AI uses points in this preview. Cash payback is shown per hour on its project card; bonuses and other terms stay private.</p></div></div></article>
+          </div>
+          <div class="developer-contract-panel" data-developer-content hidden><article class="panel private-contract-card"><span class="contract-lock">⌑</span><div><p class="eyebrow">PRIVATE CONTRACTS</p><h2>Keep bonuses and other terms between the parties.</h2><p>Hourly cash payback is shown on project cards. Bonuses and other contract details stay private, and never appear in updates or notifications.</p><a class="button button-primary" href="../index.html#support" target="_blank" rel="noopener noreferrer">Discuss a private contract <span>↗</span></a></div></article></div>
+          <article class="panel history-panel" data-user-content><div class="panel-heading"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h2>Recent rewards</h2></div><button class="text-link" id="historyInfo">How is this calculated? <span>↗</span></button></div><div class="history-table"><div class="history-head"><span>ACTIVITY</span><span>DATE</span><span>STATUS</span><span>AMOUNT</span></div><div class="history-row"><span><i class="history-symbol">✳</i><b>Language model session<small>Community example</small></b></span><span>Today · 14:32</span><span class="history-status">Pending</span><strong>+ €0.18</strong></div><div class="history-row"><span><i class="history-symbol history-symbol-blue">◈</i><b>Image labeling project<small>Community example</small></b></span><span>Yesterday</span><span class="history-status complete">Complete</span><strong>+ €1.22</strong></div><div class="history-row"><span><i class="history-symbol history-symbol-orange">≈</i><b>Speech recognition<small>Community example</small></b></span><span>29 Nov</span><span class="history-status complete">Complete</span><strong>+ €0.86</strong></div></div><p class="prototype-note">All amounts and dates on this page are sample data.</p></article>
+          <article class="panel history-panel points-history-panel" data-user-content><div class="panel-heading"><div><p class="eyebrow">POINTS ACTIVITY</p><h2>Recent points</h2></div><span class="live-label">DEMO</span></div><div class="points-history-list"><div><span><i class="history-symbol">✳</i><b>English language assistant<small>Startup points reward</small></b></span><time>Today</time><strong>+18 pts</strong></div><div><span><i class="history-symbol history-symbol-blue">◎</i><b>Image descriptions<small>Community example</small></b></span><time>Yesterday</time><strong>+350 pts</strong></div></div><p class="prototype-note">Point totals and activity are sample data.</p></article>
+        </section>
+
+        <section class="page" data-page="device" data-user-content>
+          <div class="page-intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span>YOUR DEVICE, YOUR RULES</p><h1>Set the limits.<br><em>We follow them.</em></h1><p class="intro-copy">Choose the conditions and background level you’d want before your device joined any work.</p></div>
+          <section class="panel device-detection" aria-labelledby="detectedDeviceTitle">
+            <div class="panel-heading detect-heading"><div><p class="eyebrow">ON-DEVICE CHECK</p><h2 id="detectedDeviceTitle">Phone profile & optimization</h2></div><div class="detect-actions"><span class="detect-badge" id="detectBadge">Reading available specs…</span><button class="button button-primary" id="detectDeviceButton">Read device specs <span>↗</span></button></div></div>
+            <p class="panel-copy">The app reads only information your browser shares. Exact model names and memory details may be hidden; nothing is sent to a server.</p>
+            <div class="device-spec-grid">
+              <div class="spec-cell"><span>MAKE & MODEL</span><strong id="deviceModelValue">Detecting device…</strong></div>
+              <div class="spec-cell"><span>PLATFORM & BROWSER</span><strong id="platformValue">—</strong></div>
+              <div class="spec-cell"><span>CPU THREADS</span><strong id="cpuValue">—</strong></div>
+              <div class="spec-cell"><span>APPROX. MEMORY</span><strong id="memoryValue">—</strong></div>
+              <div class="spec-cell"><span>GPU ACCESS</span><strong id="gpuValue">Checking browser support…</strong></div>
+              <div class="spec-cell"><span>SCREEN</span><strong id="screenValue">—</strong></div>
+              <div class="spec-cell"><span>NETWORK & POWER</span><strong id="networkPowerValue">—</strong></div>
+            </div>
+            <div class="device-profile-footer"><div class="optimization-summary"><span class="optimization-icon">✦</span><span><small>RECOMMENDED APP PROFILE</small><strong id="optimizationValue">Preparing profile…</strong><em id="optimizationDetail">A conservative limit will be used when specs are unavailable.</em></span></div><label class="auto-optimize-control"><span><strong>Auto-optimize</strong><small>Adjust the suggested resource cap</small></span><button class="toggle is-on" id="autoOptimizeToggle" role="switch" aria-checked="true" aria-label="Auto-optimize for this device"><span></span></button></label></div>
+            <div class="phone-catalog-row"><label for="phoneFamilySelect">Phone family directory <select id="phoneFamilySelect"><option value="">Choose a brand and phone family</option></select></label><button class="button button-quiet" id="applyPhoneProfile">Use as device profile</button><span class="catalog-hint">Apple · Samsung · Google · Xiaomi · OnePlus · Motorola · OPPO · vivo · Huawei · Sony · Nothing · ASUS · more</span></div>
+          </section>
+          <div class="device-layout">
+            <article class="panel device-panel"><div class="panel-heading"><div><p class="eyebrow">DEVICE PARTICIPATION</p><h2>When may this device help?</h2></div><span class="device-badge"><i></i><span id="deviceModeText">Paused</span></span></div><p class="panel-copy">Browser readings can be incomplete. System-wide idle is not exposed here, so these controls are preferences, not task enforcement.</p>
+              <div class="setting-row"><div class="setting-icon">⌁</div><div class="setting-copy"><strong>Allow compute sharing</strong><small>Turn participation on or pause it at any time.</small></div><button class="toggle" id="sharingToggle" role="switch" aria-checked="false" aria-label="Allow compute sharing"><span></span></button></div>
+              <div class="setting-row"><div class="setting-icon">ϟ</div><div class="setting-copy"><strong>Only while charging</strong><small>Require power connection before work starts.</small></div><button class="toggle is-on" data-setting="charging" role="switch" aria-checked="true" aria-label="Only while charging"><span></span></button></div>
+              <div class="setting-row"><div class="setting-icon">⌁</div><div class="setting-copy"><strong>Wi-Fi only</strong><small>Keep mobile data available for your everyday use.</small></div><button class="toggle is-on" data-setting="wifi" role="switch" aria-checked="true" aria-label="Wi-Fi only"><span></span></button></div>
+              <div class="setting-row"><div class="setting-icon">◷</div><div class="setting-copy"><strong>Pause when you’re active</strong><small>Keep the app in the background with a light resource cap.</small></div><button class="toggle is-on" data-setting="idle" role="switch" aria-checked="true" aria-label="Pause when active"><span></span></button></div>
+              <div class="resource-control"><div><strong>Background resource limit</strong><span id="resourceValue">12%</span></div><input id="resourceSlider" type="range" min="5" max="30" value="12" aria-label="Background resource limit"><div class="range-labels"><span>Light · 5%</span><span>Balanced</span><span>More · 30%</span></div><p>Lower limits aim to leave more capacity for the things you’re doing.</p></div>
+            </article>
+            <aside class="device-aside"><article class="device-preview-card"><div class="device-card-top"><span>THIS DEVICE</span><span class="device-status-dot"></span></div><div class="device-illustration"><div class="device-halo" aria-hidden="true"></div><div class="device-phone" role="img" aria-label="Generic dark gray phone showing Device is in use and Training A.I"><div class="device-phone-screen"><div class="device-screen-status" aria-hidden="true"><span>9:41</span><span class="device-status-icons"><i></i><i></i><i></i><b></b></span></div><strong>Device is in use</strong><svg viewBox="0 0 48 24" aria-hidden="true"><defs><linearGradient id="dumbbell-metal" x1="0" x2="1"><stop stop-color="#d4efad"/><stop offset="1" stop-color="#91bf55"/></linearGradient></defs><rect x="4" y="5" width="5" height="14" rx="2" fill="url(#dumbbell-metal)"/><rect x="10" y="3" width="5" height="18" rx="2" fill="url(#dumbbell-metal)"/><rect x="15" y="10" width="18" height="4" rx="2" fill="#d4efad"/><rect x="33" y="3" width="5" height="18" rx="2" fill="url(#dumbbell-metal)"/><rect x="39" y="5" width="5" height="14" rx="2" fill="url(#dumbbell-metal)"/></svg><small>Training A.I</small><span class="device-screen-glass" aria-hidden="true"></span></div></div></div><h3>Your device, in motion.</h3><p>Choose your limits first. This browser can report some specs; exact model, GPU, and system-wide idle need native app access.</p><div class="device-facts"><span><i class="fact-lime"></i>Charger <b id="chargerFact">Checking</b></span><span><i class="fact-blue"></i>Wi-Fi <b id="wifiFact">Checking</b></span><span><i class="fact-grey"></i>Idle <b id="idleFact">Not exposed</b></span></div></article><article class="panel background-tip"><span class="tip-spark">✦</span><div><strong>Working in the background?</strong><p>A native version could pause during active use and honor your selected data and power limits.</p><button class="text-link" data-nav="help">See the quick guide ↗</button></div></article></aside>
+          </div>
+          <div class="privacy-banner"><span>◌</span><p><strong>Designed around your choice.</strong> The reference deck describes sandboxed, privacy-conscious task sharing. Those protections are product goals, not verified features in this prototype.</p></div>
+        </section>
+
+        <section class="page" data-page="profile">
+          <div class="page-intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span>YOUR ACCOUNT</p><h1>Your personal <em>profile.</em></h1><p class="intro-copy">Update the name, photo, country, and currency shown in this workspace.</p></div>
+          <div class="profile-layout">
+            <article class="panel profile-edit-panel">
+              <div class="profile-photo-editor"><div class="profile-photo-preview" id="profilePhotoPreview"><span id="profilePhotoInitials">IN</span><img id="profilePhotoImage" alt="Profile picture" hidden></div><div class="profile-photo-copy"><p class="eyebrow" id="profilePhotoEyebrow">PROFILE PICTURE</p><h2 id="profilePhotoTitle">Make it yours.</h2><p id="profilePhotoDescription">Choose an image from this device. It stays in this browser in the prototype.</p><div class="profile-photo-actions"><label class="button button-quiet" id="profilePhotoChoose" for="profilePhotoInput">Choose picture</label><input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><button type="button" class="text-link" id="removeProfilePhoto">Remove picture</button></div></div></div>
+              <form id="profileForm" class="profile-form">
+                <label>Username<input id="profileUsername" name="username" type="text" autocomplete="nickname" maxlength="72" required></label>
+                <label>Sign-in email<input id="profileEmail" name="email" type="email" readonly></label>
+                <fieldset class="developer-profile-fields" data-developer-content hidden><legend>Developer project & contact</legend><label>Contact phone<input id="profileDeveloperPhone" name="contactPhone" type="tel" autocomplete="tel" placeholder="Your team contact number"></label><label>AI or project details<textarea id="profileAIInformation" name="aiInformation" rows="4" maxlength="500" placeholder="Describe your AI and what you would like to discuss."></textarea></label><small>These details are saved in this browser only. Use Customer Service to send your inquiry and discuss a private contract.</small></fieldset>
+                <div class="profile-country-grid"><label>Country<select id="profileCountry" name="country" required></select></label><label>Currency<select id="profileCurrency" name="currency" required></select></label></div>
+                <p class="currency-note">Currency is saved as a display preference. Demo balances stay in EUR until real exchange-rate support is connected.</p>
+                <button class="button button-primary profile-save" type="submit">Save profile <span>✓</span></button>
+                <p class="profile-save-status" id="profileSaveStatus" role="status" aria-live="polite"></p>
+              </form>
+            </article>
+            <aside class="profile-side-column"><article class="panel profile-account-card"><p class="eyebrow">ACCOUNT</p><h2 id="profileAccountName">Your account</h2><div class="account-detail"><span>Workspace</span><strong id="profileRoleValue">User</strong></div><div class="account-detail"><span>Remember this device</span><strong id="profileRememberValue">On</strong></div><p class="profile-local-note">Your profile details and picture are stored only on this device. Passwords are never saved.</p><button class="button button-outline profile-signout" id="profileSignOut" type="button">Sign out <span>↪</span></button></article><article class="panel profile-contact-note" data-developer-content hidden><span class="privacy-icon">◌</span><div><strong>Developer contact details</strong><p>Your AI description and contact details stay in this browser. Use customer service to send your inquiry and discuss a private contract.</p><a href="../index.html#support" target="_blank" rel="noopener noreferrer">Open customer service ↗</a></div></article></aside>
+          </div>
+        </section>
+
+        <section class="page" data-page="help">
+          <div class="page-intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span>HERE WHEN YOU NEED US</p><h1>A few quick <em>answers.</em></h1><p class="intro-copy">Your guide to the screens, device settings, and example rewards.</p></div>
+          <div class="help-layout"><article class="panel faq-panel"><div class="panel-heading"><div><p class="eyebrow">Q & A</p><h2>Common questions</h2></div><span class="faq-count">05 ANSWERS</span></div>
+            <details class="faq-item" open><summary><span class="faq-number">01</span><strong>What does IdleNode do?</strong><span class="faq-plus">+</span></summary><p>IdleNode is described as a marketplace connecting AI project creators with opted-in spare capacity from phones and computers. This app is a front-end prototype.</p></details>
+            <details class="faq-item"><summary><span class="faq-number">02</span><strong>When would my device contribute?</strong><span class="faq-plus">+</span></summary><p>In User mode, you can set example limits such as charging, Wi-Fi, and pausing during active use. A browser may report charging when supported, but it cannot reliably confirm whole-device idle or perform background training.</p></details>
+            <details class="faq-item"><summary><span class="faq-number">03</span><strong>How do points and cash rewards work?</strong><span class="faq-plus">+</span></summary><p>Each project states whether its reward is points or cash payback per hour. Bonuses and other cash contract terms remain private; points are a separate sample reward balance in this preview.</p></details>
+            <details class="faq-item"><summary><span class="faq-number">04</span><strong>Can I submit my own AI project?</strong><span class="faq-plus">+</span></summary><p>Switch to Developer mode and open AI projects. The form saves your project description in this browser only; it does not send your project to a server.</p></details>
+            <details class="faq-item"><summary><span class="faq-number">05</span><strong>Where can I see AI changes?</strong><span class="faq-plus">+</span></summary><p>Open AI updates to read developer release notes, training changes, maintenance notices, and availability updates. Developers can post from that page.</p></details>
+          </article>
+            <aside class="support-card"><div class="support-mark">↗</div><p class="eyebrow">CUSTOMER SERVICE</p><h2>Talk to the IdleNode team.</h2><p>Open the support page from the reference site to reach the team and browse the original Q & A.</p><a class="button button-primary full-button" href="../index.html#support" target="_blank" rel="noopener noreferrer">Open customer service <span>↗</span></a><a class="button button-outline full-button" href="../index.html#faq" target="_blank" rel="noopener noreferrer">Visit site Q & A <span>↗</span></a><span class="support-footnote">External links open the IdleNode website.</span></aside>
+          </div>
+          <div class="help-footer-card"><div><span class="help-circle">?</span><span><strong>Want the tour again?</strong><small>Get a quick look at the main screens.</small></span></div><button class="button button-quiet" id="replayGuide">Show the guide <span>↗</span></button></div>
+        </section>
+
+        <footer class="app-footer"><span>© IdleNode · App concept</span><span>Built for your choice <i>✦</i></span><span class="footer-legal">Sample values · no live compute or payments</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Phone navigation">
+    <button class="mobile-nav-item active" data-nav="overview"><span>◫</span><small>Home</small></button>
+    <button class="mobile-nav-item" data-nav="projects"><span>✳</span><small>Projects</small></button>
+    <button class="mobile-nav-item" data-nav="updates"><span>↻</span><small>Updates</small></button>
+    <button class="mobile-nav-item" data-nav="earnings"><span>◉</span><small>Balance</small></button>
+    <button class="mobile-nav-item" data-user-content data-nav="device"><span>⌁</span><small>Device</small></button>
+    <a class="mobile-nav-item" data-user-content href="../marketplace.html" target="_blank" rel="noopener noreferrer" aria-label="Open the IdleNode points marketplace"><span>✦</span><small>Market</small></a>
+    <button class="mobile-nav-item" data-nav="help"><span>?</span><small>Help</small></button>
+    <button class="mobile-nav-item" data-nav="profile"><span>◉</span><small>Profile</small></button>
+  </nav>
+
+  <div class="guide-backdrop" id="guideBackdrop" hidden>
+    <section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+      <div class="guide-art"><div class="guide-ring ring-one"></div><div class="guide-ring ring-two"></div><div class="guide-orbit"><span>↯</span></div><span class="guide-star star-a">✦</span><span class="guide-star star-b">·</span><span class="guide-star star-c">✧</span></div>
+      <span class="guide-kicker">A QUICK TOUR <span id="guideStepLabel">01 / 04</span></span>
+      <h2 id="guideTitle">Your power, at a glance.</h2>
+      <p id="guideCopy">The overview shows sample compute, the projects people ask for, and an example of what you could earn.</p>
+      <div class="guide-progress"><span class="guide-dot active"></span><span class="guide-dot"></span><span class="guide-dot"></span><span class="guide-dot"></span></div>
+      <div class="guide-actions"><button id="guideSkip" class="text-link">Skip tour</button><button id="guideNext" class="button button-primary">Next <span>→</span></button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="phone-catalog.js"></script>
+  <script src="profile-store.js"></script>
+  <script src="app.js"></script>
+  <script src="developer-projects.js"></script>
+  <script src="device-detection.js"></script>
+  <script src="auth-flow.js"></script>
+  <script src="profile-page.js"></script>
+  <script src="update-board.js"></script>
+  <script src="notifications.js"></script>
+</body>
+</html>
+
+
