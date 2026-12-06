@@ -179,3 +179,73 @@ h1 em, h2 em { color: var(--lime); font-style: normal; }
 }
 @media (max-width: 390px) { .site-header > .button { max-width: 122px; font-size: 7px; }.site-header { padding-inline: 12px; }.section-wrap { width: calc(100% - 28px); }.project-grid, .reward-grid { grid-template-columns: 1fr; }.project-card { min-height: auto; }.reward-card { min-height: 220px; }.hero-actions .button { min-height: 42px; padding-inline: 13px; font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; } }
+
+/* Keep the marketplace and developer portal inside the homepage visual system. */
+:root {
+  --bg: #090d12;
+  --panel: #10171e;
+  --panel-2: #141d25;
+  --line: rgba(222, 239, 231, .12);
+  --lime: #c8f169;
+  --lime-soft: #97c64f;
+  --text: #f2f4ef;
+  --muted: #9ba7a7;
+  --dim: #748078;
+  --blue: #8ebeff;
+  --font: Manrope, system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+body {
+  background:
+    radial-gradient(ellipse at 70% 8%, rgba(87, 135, 125, .13), transparent 38%),
+    radial-gradient(ellipse at 12% 62%, rgba(80, 99, 159, .09), transparent 36%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+}
+.site-header {
+  min-height: 76px;
+  gap: 26px;
+  padding-inline: max(24px, calc((100% - 1240px) / 2));
+  border-bottom-color: var(--line);
+  background: #090d12d9;
+}
+.brand { gap: 11px; font-size: 21px; font-weight: 800; letter-spacing: -.05em; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #c8f16977;
+  border-radius: 9px;
+  transform: rotate(-8deg);
+  background: linear-gradient(145deg, #c8f16925, #83ead110);
+  color: var(--lime);
+  font-size: 0;
+}
+.brand-mark svg { width: 17px; height: 17px; }
+.main-nav { gap: clamp(13px, 2.2vw, 29px); }
+.main-nav a {
+  color: #c0c9c6;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.main-nav a:hover, .main-nav a.current, .site-footer nav a:hover { color: var(--lime); }
+.button {
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .28s var(--ease), background .25s, border-color .25s, color .25s;
+}
+.button-primary { border-color: var(--lime); background: var(--lime); color: #11160c; box-shadow: none; }
+.button-primary:hover { background: #d7ff88; box-shadow: none; }
+.button-quiet, .button-soft { border-color: var(--line); background: #ffffff08; color: var(--text); }
+.button-quiet:hover, .button-soft:hover { border-color: #c8f1699c; background: #ffffff08; }
+.site-footer { border-top-color: var(--line); background: transparent; }
+.site-footer .brand-mark { width: 23px; height: 23px; border-radius: 7px; }
+.site-footer .brand-mark svg { width: 13px; height: 13px; }
+@media (max-width: 680px) {
+  .site-header { min-height: 66px; padding-inline: 17px; gap: 9px; }
+  .main-nav { top: 66px; background: #0b1117; border-bottom-color: var(--line); }
+}
